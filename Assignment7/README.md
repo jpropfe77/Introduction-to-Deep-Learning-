@@ -202,12 +202,12 @@ Partly, It learned something, but not enough to draw digits. The error dropped f
 
 ### 5.3 Comparing clean, noisy, and generated images
 
-**Clean → noisy:**
+-**Clean → noisy:**
 Adding noise works as expected. The digits are clear at steps 10–100, faint at step 500, and gone at step 999. Every image ends up as the same kind of pure static, which is why generation can start from random static.
-**Static → generated:**
+-**Static → generated:**
 Removing noise moved the random static toward the general look of the training images: dark background, a few bright marks. This shows the core idea of diffusion working. But the model only learned small, local patterns, not the overall shape of a digits. So the results look like scattered pieces instead of numbers.
-**Takeaway:**
+-**Takeaway:**
 The diffusion process itself (adding noise, training, removing noise step by step) worked correctly. What held the results back is the small model.
-**To get real digits, two changes would help most:**
+-**To get real digits, two changes would help most:**
 Tell the model which step it is on and use a bigger network that can see the whole image at once, such as a U-Net. The reference code ([LambdaLabsML/diffusion-from-scratch](https://github.com/LambdaLabsML/diffusion-from-scratch)) and the original diffusion paper both do this.
 
