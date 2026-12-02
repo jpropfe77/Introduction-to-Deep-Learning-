@@ -172,24 +172,8 @@ The results have black backgrounds with scattered white specks and short stroke-
 
 ### 5.1 Did the model learn to remove noise?
 
-**Partly.** It learned something, but not enough to draw digits.
-
-**What went right:**
-- The error dropped from 0.152 to 0.054. For comparison, a model that just guessed "no noise" every time would score about 1.0.
-- The generated images do look somewhat like MNIST in general (dark background, bright white marks). The starting static looked nothing like that.
-
-**What went wrong:**
-- None of the 12 generated images is a recognizable digit.
-- The results are disconnected pieces, not complete shapes.
-
-**Why the error looks better than the results:**
-- In about half of the training steps the image is almost pure static. Guessing the noise is easy there, because the noise is basically the whole image.
-- Those easy cases pull the average error down. They hide how poorly the model does on the harder steps where the digit's shape gets formed.
-
-**Two likely reasons it couldn't draw digits:**
-1. **It doesn't know the step.** It isn't told how noisy the image is, so it can't tell "almost clean" from "mostly static." Generation needs to remove the right amount of noise at each step, and the model has to guess that amount.
-2. **It only sees small patches.** With three small 3 × 3 filters, each output pixel is based on just a 7 × 7 patch of the 28 × 28 image. The model can learn local details like "bright pixels tend to be next to bright pixels," but it can never see a whole digit. That matches the scattered, piece-by-piece results.
-
+Partly, It learned something, but not enough to draw digits. The error dropped from 0.152 to 0.054. For comparison, a model that just guessed "no noise" every time would score about 1.0. The generated images do look somewhat like MNIST in general (dark background, bright white marks). The starting static looked nothing like that. Where it failed was that none of the 12 generated images is a recognizable digit and the results are disconnected pieces, not complete shapes. It might have struggled with producing digits because the model isn't told how noisy the image is, so it can't tell "almost clean" from "mostly static." Generation needs to remove the right amount of noise at each step, and the model has to guess that amount.
+2. Also, With three small 3 × 3 filters, each output pixel is based on just a 7 × 7 patch of the 28 × 28 image. The model can learn local details, but it can never see a whole digit at once. 
 ### 5.2 How the training error changed
 
 ![Training loss curve](out/loss_curve.png)
@@ -212,30 +196,18 @@ The results have black backgrounds with scattered white specks and short stroke-
   - After roughly epoch 60 the line is basically flat.
 - **Stable:**
   - Training was stable, with no sudden jumps or blow-ups.
-  - The error wiggles slightly from epoch to epoch. That's normal, because each batch uses random steps and random noise.
+  - The error wiggles slightly from epoch to epoch.
 - **What the flat line means:**
   - The model has learned about as much as it can with its simple design.
-  - Training longer probably wouldn't help much. A better model would.
 
 ### 5.3 Comparing clean, noisy, and generated images
 
-- **Clean → noisy:**
-  - Adding noise works as expected. The digits are clear at steps 10–100, faint at step 500, and gone at step 999.
-  - Every image ends up as the same kind of pure static, which is why generation can start from random static.
-- **Static → generated:**
-  - Removing noise moved the random static toward the general look of the training images: dark background, a few bright marks. This shows the core idea of diffusion working.
-  - But the model only learned small, local patterns, not the overall shape of a digit. So the results look like scattered pieces instead of numbers.
-- **Takeaway:**
-  - The diffusion process itself (adding noise, training, removing noise step by step) worked correctly.
-  - What held the results back is the small model.
-- **To get real digits, two changes would help most:**
-  - Tell the model which step it is on.
-  - Use a bigger network that can see the whole image at once, such as a U-Net. The reference code ([LambdaLabsML/diffusion-from-scratch](https://github.com/LambdaLabsML/diffusion-from-scratch)) and the original diffusion paper both do this.
+**Clean → noisy:**
+Adding noise works as expected. The digits are clear at steps 10–100, faint at step 500, and gone at step 999. Every image ends up as the same kind of pure static, which is why generation can start from random static.
+**Static → generated:**
+Removing noise moved the random static toward the general look of the training images: dark background, a few bright marks. This shows the core idea of diffusion working. But the model only learned small, local patterns, not the overall shape of a digits. So the results look like scattered pieces instead of numbers.
+**Takeaway:**
+The diffusion process itself (adding noise, training, removing noise step by step) worked correctly. What held the results back is the small model.
+**To get real digits, two changes would help most:**
+Tell the model which step it is on and use a bigger network that can see the whole image at once, such as a U-Net. The reference code ([LambdaLabsML/diffusion-from-scratch](https://github.com/LambdaLabsML/diffusion-from-scratch)) and the original diffusion paper both do this.
 
----
-
-## References
-
-- Ho, J., Jain, A., & Abbeel, P. (2020). *Denoising Diffusion Probabilistic Models.* NeurIPS 2020. https://arxiv.org/abs/2006.11239
-- LambdaLabsML, *diffusion-from-scratch*. https://github.com/LambdaLabsML/diffusion-from-scratch
-- PyTorch documentation for `torchvision.datasets.MNIST`. https://pytorch.org/vision/stable/generated/torchvision.datasets.MNIST.html
