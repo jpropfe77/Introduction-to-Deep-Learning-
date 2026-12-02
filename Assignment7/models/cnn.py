@@ -1,5 +1,5 @@
-# GenAI acknowledgment: Used Claude Opus 5.5 (Anthropic, claude.ai) to generate the
-# SimpleCNN layer definitions in __init__. Reviewed and tested by the student.
+# **GenAI acknowledgment:** I used Claude (Claude Opus 5.5, Anthropic) to help write 
+# the code for this assignment. I reviewed and tested all of the code myself.
 
 from __future__ import annotations
 

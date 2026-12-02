@@ -1,3 +1,5 @@
+# **GenAI acknowledgment:** I used Claude (Claude Opus 5.5, Anthropic) to help write 
+# the code for this assignment. I reviewed and tested all of the code myself.
 from __future__ import annotations
 
 from pathlib import Path

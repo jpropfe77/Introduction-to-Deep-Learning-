@@ -1,3 +1,6 @@
+# **GenAI acknowledgment:** I used Claude (Claude Opus 5.5, Anthropic) to help write 
+# the code for this assignment. I reviewed and tested all of the code myself.
+
 from pathlib import Path
 
 import torch  # import torch before matplotlib/numpy (avoids a Windows OpenMP DLL conflict)
